@@ -1,0 +1,40 @@
+# ---------- Secrets ----------
+.env
+.env.*
+!.env.example
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---------- Node / Frontend ----------
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+yarn-error.log*
+
+# ---------- Docker ----------
+*.override.yml
+
+# ---------- IDE ----------
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+
+# ---------- OS ----------
+.DS_Store
+Thumbs.db
+
+# ---------- Livrables / temporaires ----------
+*.zip
+*.log
+tmp/

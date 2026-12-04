@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 600" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#475569"/>
+    </marker>
+    <style>
+      .box { fill:#ffffff; stroke:#4f46e5; stroke-width:2; rx:10; }
+      .agent { fill:#eef2ff; stroke:#4f46e5; stroke-width:1.5; rx:8; }
+      .svc { fill:#f0fdf4; stroke:#16a34a; stroke-width:1.5; rx:8; }
+      .ext { fill:#fff7ed; stroke:#ea580c; stroke-width:2; rx:10; }
+      .zone { fill:#f8fafc; stroke:#cbd5e1; stroke-width:1.5; stroke-dasharray:6 4; rx:14; }
+      .t { font-size:14px; fill:#1e293b; text-anchor:middle; }
+      .tb { font-size:15px; font-weight:700; fill:#1e293b; text-anchor:middle; }
+      .ts { font-size:11.5px; fill:#475569; text-anchor:middle; }
+      .zt { font-size:13px; font-weight:700; fill:#64748b; }
+      .line { stroke:#475569; stroke-width:1.8; fill:none; marker-end:url(#arr); }
+    </style>
+  </defs>
+
+  <text x="490" y="30" class="tb" style="font-size:20px">DocAgent — Architecture</text>
+
+  <!-- Client -->
+  <rect x="20" y="55" width="250" height="500" class="zone"/>
+  <text x="36" y="78" class="zt">CLIENT</text>
+  <rect x="45" y="110" width="200" height="110" class="box"/>
+  <text x="145" y="140" class="tb">Frontend React</text>
+  <text x="145" y="162" class="ts">Document · Modifications</text>
+  <text x="145" y="180" class="ts">Chat · Analyse · Cohérence</text>
+  <text x="145" y="198" class="ts">Synthèse · Export</text>
+  <rect x="45" y="300" width="200" height="90" class="box"/>
+  <text x="145" y="332" class="tb">DocAgentWidget</text>
+  <text x="145" y="354" class="ts">intégré au projet principal</text>
+  <text x="145" y="372" class="ts">(React ou appels REST)</text>
+
+  <!-- Backend -->
+  <rect x="310" y="55" width="460" height="500" class="zone"/>
+  <text x="326" y="78" class="zt">BACKEND FASTAPI</text>
+  <rect x="335" y="100" width="410" height="50" class="box"/>
+  <text x="540" y="130" class="tb">Routes REST  /api/…</text>
+
+  <rect x="400" y="185" width="280" height="55" class="box"/>
+  <text x="540" y="210" class="tb">Orchestrateur</text>
+  <text x="540" y="228" class="ts">comprend la demande, choisit l'agent</text>
+
+  <rect x="330" y="285" width="115" height="62" class="agent"/><text x="387" y="312" class="t">Analyse</text><text x="387" y="330" class="ts">structure · entités</text>
+  <rect x="455" y="285" width="115" height="62" class="agent"/><text x="512" y="312" class="t">Correction</text><text x="512" y="330" class="ts">fautes · style</text>
+  <rect x="580" y="285" width="115" height="62" class="agent"/><text x="637" y="312" class="t">Vérification</text><text x="637" y="330" class="ts">incohérences</text>
+  <rect x="392" y="360" width="140" height="62" class="agent"/><text x="462" y="387" class="t">Structuration</text><text x="462" y="405" class="ts">synthèse · document</text>
+  <rect x="542" y="360" width="140" height="62" class="agent"/><text x="612" y="387" class="t">Recherche</text><text x="612" y="405" class="ts">RAG sur le document</text>
+
+  <rect x="335" y="455" width="95" height="75" class="svc"/><text x="382" y="485" class="t">Diff</text><text x="382" y="503" class="ts">avant / après</text>
+  <rect x="440" y="455" width="95" height="75" class="svc"/><text x="487" y="485" class="t">Export</text><text x="487" y="503" class="ts">DOCX·PDF·MD·JSON</text>
+  <rect x="545" y="455" width="95" height="75" class="svc"/><text x="592" y="485" class="t">Parser</text><text x="592" y="503" class="ts">PDF · DOCX · TXT</text>
+  <rect x="650" y="455" width="95" height="75" class="svc"/><text x="697" y="485" class="t">Sessions</text><text x="697" y="503" class="ts">mémoire · TTL</text>
+
+  <!-- LLM -->
+  <rect x="815" y="230" width="150" height="130" class="ext"/>
+  <text x="890" y="268" class="tb">LLM</text>
+  <text x="890" y="292" class="ts">Gemini · OpenAI</text>
+  <text x="890" y="310" class="ts">Mistral · Ollama</text>
+  <text x="890" y="338" class="ts">(interchangeable)</text>
+
+  <!-- Flèches -->
+  <path d="M245 165 H335" class="line"/>
+  <path d="M245 345 H290 V125 H335" class="line"/>
+  <path d="M540 150 V185" class="line"/>
+  <path d="M470 240 L387 285" class="line"/>
+  <path d="M510 240 L512 285" class="line"/>
+  <path d="M570 240 L637 285" class="line"/>
+  <path d="M500 240 L462 360" class="line"/>
+  <path d="M580 240 L612 360" class="line"/>
+  <path d="M695 316 H760 V295 H815" class="line"/>
+  <path d="M682 391 H790 V325 H815" class="line"/>
+  <path d="M512 347 V440 H487 V455" class="line"/>
+</svg>
