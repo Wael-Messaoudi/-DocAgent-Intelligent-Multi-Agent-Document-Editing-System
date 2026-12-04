@@ -316,15 +316,6 @@ Documentation complémentaire : `docs/integration.md`.
 
 **Défi :** DocAgent — Quicky Prime
 
-**Membres de l'équipe :**
-- À compléter avec les noms et responsabilités des membres.
-
----
-
-## 📜 Licence
-
-À compléter selon la licence choisie pour le projet.
-
 ---
 
 <p align="center">
